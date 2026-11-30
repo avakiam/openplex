@@ -37,7 +37,10 @@ servidor, que un registro AAAA apunta a una IPv6 que no funciona o que el
 puerto 80 está bloqueado; los administradores reciben también una
 [alerta](installation.md#alertas-por-correo). Detrás de Cloudflare, usa el modo
 SSL **Full (strict)**: Cloudflare responde 525 mientras el servidor no tiene
-certificado.
+certificado. Deja desactivado **Always Use HTTPS** en Cloudflare: el
+certificado se emite a través del proxy por HTTP, y con esa opción Cloudflare
+redirige la petición a HTTPS antes de que llegue al servidor (OpenPlex ya
+redirige a los visitantes a HTTPS).
 
 ## Aplicaciones: WordPress, Joomla, Drupal
 

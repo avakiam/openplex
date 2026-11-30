@@ -36,7 +36,10 @@ dir que el DNS del nom no apunta al servidor, que un registre AAAA apunta a una
 IPv6 que no funciona o que el port 80 està bloquejat; els administradors també
 reben una [alerta](installation.md#alertes-per-correu). Darrere de Cloudflare,
 fes servir el mode SSL **Full (strict)**: Cloudflare respon 525 mentre el
-servidor no té certificat.
+servidor no té certificat. Deixa desactivat **Always Use HTTPS** a Cloudflare:
+el certificat s'emet a través del proxy per HTTP, i amb aquesta opció
+Cloudflare redirigeix la petició a HTTPS abans que arribi al servidor (OpenPlex
+ja redirigeix els visitants a HTTPS).
 
 ## Aplicacions: WordPress, Joomla, Drupal
 

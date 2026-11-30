@@ -36,7 +36,10 @@ means the name's DNS does not point at the server, an AAAA record points at an
 IPv6 address that does not work, or port 80 is blocked; administrators get an
 [alert](installation.md#e-mail-alerts) too. Behind Cloudflare, use the
 **Full (strict)** SSL mode: Cloudflare answers 525 while the server has no
-certificate.
+certificate. Keep Cloudflare's **Always Use HTTPS** off: the certificate is
+issued through the proxy over plain HTTP, and with that setting Cloudflare
+redirects the request to HTTPS before it reaches the server (OpenPlex already
+redirects visitors to HTTPS).
 
 ## Applications: WordPress, Joomla, Drupal
 
