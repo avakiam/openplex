@@ -778,3 +778,5 @@ has been verified on the Linux test server. One commit per milestone.
   the proxy of the name's current records. Certificates behind the proxy need no change: HTTP-01 passes through
   Cloudflare unless its "Always Use HTTPS" is on, which the docs (websites.md en/es/ca, extension README) now say
   to keep off.
+  Checked in production: a test CNAME opx-proxytest.wildroutes.app, proxied in Cloudflare, had its content edited
+  in OpenPlex; auto-sync replaced it and the new record stayed proxied. The test record was then deleted.
