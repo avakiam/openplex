@@ -771,3 +771,10 @@ has been verified on the Linux test server. One commit per milestone.
   script's MOTD fix. CI and the Release workflow green; both binaries, install.sh, SHA256SUMS and its signature
   published. Tested in a local panel (Docker): moves by dialog and by dragging onto a folder, `..` and the path,
   drop uploads into a folder, compress and extract into a folder, refusals (into itself 400, existing name 409).
+- 2026-11-30 — Cloudflare 1.1.4 published on marketplace.openplex.dev and installed on panel.avakiam.com
+  (OpenPlex 0.37.0), updated from 1.1.3 with the token and auto-sync of the six zones kept. Fixed: editing a
+  proxied record in OpenPlex (new content, so a new key) made the next export or auto-sync delete it in Cloudflare
+  and create it again without the proxy (seen on wildroutes.app); a record without a saved preference now takes
+  the proxy of the name's current records. Certificates behind the proxy need no change: HTTP-01 passes through
+  Cloudflare unless its "Always Use HTTPS" is on, which the docs (websites.md en/es/ca, extension README) now say
+  to keep off.
