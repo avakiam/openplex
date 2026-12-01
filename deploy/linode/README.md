@@ -5,6 +5,12 @@ The OpenPlex app in the format of Akamai's
 repository: a StackScript that sets up Ansible, and a playbook that installs
 OpenPlex with `install.sh` on a new Ubuntu 24.04 Linode.
 
+Status: submitted as akamai-compute-marketplace/marketplace-apps#512 and closed
+unmerged on 2026-12-01: Akamai is not accepting new apps for now. Resubmit (a
+new pull request from this folder, with the pinned release updated) when they
+reopen submissions. Meanwhile the same playbook can be run by hand, or
+`scripts/install.sh` used directly on a Linode.
+
 ## What the customer gets
 
 1. In Cloud Manager they choose OpenPlex, enter an e-mail address for Let's

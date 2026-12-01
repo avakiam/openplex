@@ -808,3 +808,6 @@ has been verified on the Linux test server. One commit per milestone.
   static image rebuild. ticturno.com (site 12) has the headers of `ticturno-website/docker/security-headers.conf`
   (CSP, HSTS, `X-Frame-Options: DENY`, Permissions-Policy): `curl -sI https://ticturno.com/` shows them, and
   `https://ticturno.com/no-existe/` answers 404 with the website's "Página no encontrada" page.
+- 2026-12-01 — Akamai closed akamai-compute-marketplace/marketplace-apps#512 (OpenPlex Quick Deploy App) without
+  merging: "at this moment we are not accepting new apps but will keep this in mind for the future". Nothing to
+  fix; `deploy/linode` stays ready to resubmit when they reopen (status noted in its README).
