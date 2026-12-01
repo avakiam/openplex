@@ -1,6 +1,6 @@
 // Fails when a string passed to t("…") has no Spanish or Catalan translation,
-// when a catalogue entry leaves out a {placeholder}, or when two area files
-// translate the same key differently. Runs before every build.
+// when a catalogue entry leaves out a {placeholder}, when two area files
+// translate the same key differently, or when an area file isn't loaded. Runs before every build.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,12 @@ for (const f of files) {
 }
 
 const locales = ["es", "ca"];
+const index = readFileSync(join(root, "locales", "index.ts"), "utf8");
+for (const l of ["en", ...locales]) {
+  for (const n of readdirSync(join(root, "locales", l))) {
+    if (!index.includes(`"./${l}/${n}"`)) problems.push(`locales/${l}/${n} is not imported in locales/index.ts`);
+  }
+}
 const placeholders = (s) => new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
 for (const l of locales) {
   const dir = join(root, "locales", l);

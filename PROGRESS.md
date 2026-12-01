@@ -783,3 +783,7 @@ has been verified on the Linux test server. One commit per milestone.
 - 2026-11-30 — OpenPlex for WHMCS listed on the WHMCS Marketplace (free, Provisioning Modules, developer Avakiam):
   https://marketplace.whmcs.com/product/9329-openplex — approved once the support link went to
   https://openplex.dev/contact/ and the licence was verified. Listing texts in `openplex-whmcs` `marketplace/`.
+- 2026-12-01 — Fixed: the SFTP accounts section showed in English in the Spanish and Catalan dashboard —
+  `web/locales/{es,ca}/sftp.json` were never imported in `web/locales/index.ts`. The i18n check now fails when a
+  locale file isn't imported. Also linked the WHMCS and Blesta Marketplace listings from the docs, the module
+  READMEs and openplex.dev (published to its `public/` folder on panel.avakiam.com).
