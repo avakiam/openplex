@@ -780,3 +780,6 @@ has been verified on the Linux test server. One commit per milestone.
   to keep off.
   Checked in production: a test CNAME opx-proxytest.wildroutes.app, proxied in Cloudflare, had its content edited
   in OpenPlex; auto-sync replaced it and the new record stayed proxied. The test record was then deleted.
+- 2026-11-30 — OpenPlex for WHMCS listed on the WHMCS Marketplace (free, Provisioning Modules, developer Avakiam):
+  https://marketplace.whmcs.com/product/9329-openplex — approved once the support link went to
+  https://openplex.dev/contact/ and the licence was verified. Listing texts in `openplex-whmcs` `marketplace/`.
