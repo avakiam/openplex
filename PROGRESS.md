@@ -802,3 +802,9 @@ has been verified on the Linux test server. One commit per milestone.
   PHP images are unchanged: their apps answer missing pages through index.php, and a recipe change would rebuild
   every PHP version on upgrade. Tested in a local panel (Docker): custom and empty 404, headers on 200 and 404
   answers, refusal of an injected value (400), saving from the dashboard.
+- 2026-12-01 — Released v0.38.0 (signed with avakiam-release-2026): response headers per website and the static
+  websites' own 404 page. Release workflow green; both binaries, install.sh, SHA256SUMS and its signature
+  published. Installed on panel.avakiam.com from 0.37.1 through the update API; every website answers 200 after the
+  static image rebuild. ticturno.com (site 12) has the headers of `ticturno-website/docker/security-headers.conf`
+  (CSP, HSTS, `X-Frame-Options: DENY`, Permissions-Policy): `curl -sI https://ticturno.com/` shows them, and
+  `https://ticturno.com/no-existe/` answers 404 with the website's "Página no encontrada" page.
