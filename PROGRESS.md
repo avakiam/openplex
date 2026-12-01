@@ -787,3 +787,7 @@ has been verified on the Linux test server. One commit per milestone.
   `web/locales/{es,ca}/sftp.json` were never imported in `web/locales/index.ts`. The i18n check now fails when a
   locale file isn't imported. Also linked the WHMCS and Blesta Marketplace listings from the docs, the module
   READMEs and openplex.dev (published to its `public/` folder on panel.avakiam.com).
+- 2026-12-01 — Released v0.37.1 (signed with avakiam-release-2026): the SFTP accounts section is translated (its
+  locale files were never loaded) and the i18n check fails on an unloaded locale file; docs on Cloudflare's Always
+  Use HTTPS and the WHMCS/Blesta Marketplace links. CI and the Release workflow green; both binaries, install.sh,
+  SHA256SUMS and its signature published.
