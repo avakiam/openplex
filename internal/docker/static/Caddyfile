@@ -14,4 +14,12 @@
 	file_server {
 		hide .git .env .htaccess .htpasswd .user.ini
 	}
+	# A missing page shows the site's own /404.html, when it has one.
+	handle_errors 404 {
+		@page file /404.html
+		handle @page {
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

@@ -514,6 +514,15 @@ UPDATE alert_settings SET events = events || ',database_full' WHERE ',' || event
 CREATE INDEX sftp_accounts_domain ON sftp_accounts(domain_id);`,
 	// 28: webmail per mail domain (with the server's webmail on)
 	`ALTER TABLE mail_domains ADD COLUMN webmail INTEGER NOT NULL DEFAULT 1;`,
+	// 29: response headers a website adds to its answers, in the order shown
+	`CREATE TABLE site_headers (
+	id        INTEGER PRIMARY KEY AUTOINCREMENT,
+	domain_id INTEGER NOT NULL REFERENCES domains(id) ON DELETE CASCADE,
+	position  INTEGER NOT NULL,
+	name      TEXT NOT NULL,
+	value     TEXT NOT NULL
+);
+CREATE INDEX site_headers_domain ON site_headers(domain_id);`,
 }
 
 func (d *DB) migrate(ctx context.Context) error {

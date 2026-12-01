@@ -141,3 +141,77 @@ func TestNormalizePrefix(t *testing.T) {
 		}
 	}
 }
+
+func TestRenderSiteHeaders(t *testing.T) {
+	out, err := Render(Config{Sites: []Site{{
+		ID: 7, Name: "shop.example.com", Backend: BackendStatic, Upstream: "opx-site-7:8080", SSL: true, ForceHTTPS: true,
+		Headers: []Header{
+			{Name: "Content-Security-Policy", Value: "default-src 'self'; frame-ancestors 'none'"},
+			{Name: "Strict-Transport-Security", Value: "max-age=31536000"},
+		},
+	}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "\timport opx_common\n" +
+		"\tlog {"
+	if !strings.Contains(out, want) {
+		t.Errorf("site block changed:\n%s", out)
+	}
+	want = "\theader {\n\t\tdefer\n" +
+		"\t\tContent-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n" +
+		"\t\tStrict-Transport-Security \"max-age=31536000\"\n\t}\n"
+	if !strings.Contains(out, want) {
+		t.Errorf("missing %q in:\n%s", want, out)
+	}
+	if i, j := strings.Index(out, want), strings.Index(out, "reverse_proxy opx-site-7:8080"); i > j {
+		t.Error("headers must come before the proxy")
+	}
+	plain, _ := Render(Config{Sites: []Site{{ID: 8, Name: "plain.example.com", Backend: BackendStatic, Upstream: "opx-site-8:8080"}}})
+	if strings.Contains(plain, "defer") {
+		t.Errorf("a site without headers got a header block:\n%s", plain)
+	}
+}
+
+func TestValidSiteHeaders(t *testing.T) {
+	ok := [][]Header{
+		nil,
+		{{Name: "X-Frame-Options", Value: "DENY"}},
+		{{Name: "Permissions-Policy", Value: "camera=(), microphone=()"}, {Name: "x-robots-tag", Value: "noindex"}},
+		RecommendedHeaders,
+	}
+	for i, hs := range ok {
+		if err := ValidSiteHeaders(hs); err != nil {
+			t.Errorf("ok case %d: %v", i, err)
+		}
+	}
+	many := make([]Header, MaxSiteHeaders+1)
+	for i := range many {
+		many[i] = Header{Name: "X-H" + strings.Repeat("a", i), Value: "1"}
+	}
+	bad := [][]Header{
+		many,
+		{{Name: "-Server", Value: "x"}},                        // a Caddy delete operation
+		{{Name: "X Frame", Value: "x"}},                        // space
+		{{Name: "X-Frame:", Value: "x"}},                       // colon
+		{{Name: "", Value: "x"}},                               // empty
+		{{Name: "Content-Length", Value: "1"}},                 // managed by the web server
+		{{Name: "X-A", Value: "1"}, {Name: "x-a", Value: "2"}}, // twice
+		{{Name: "X-A", Value: ""}},                             // empty value
+		{{Name: "X-A", Value: strings.Repeat("a", 4097)}},
+		{{Name: "X-A", Value: "a\"\n\trespond hi"}}, // quote and line break
+		{{Name: "X-A", Value: "a\nb"}},
+		{{Name: "X-A", Value: "a\rb"}},
+		{{Name: "X-A", Value: `a\`}},                           // would escape the closing quote
+		{{Name: "X-A", Value: "{http.request.header.Cookie}"}}, // Caddy placeholder
+	}
+	for i, hs := range bad {
+		if err := ValidSiteHeaders(hs); err == nil {
+			t.Errorf("bad case %d: expected an error", i)
+		}
+	}
+	if _, err := Render(Config{Sites: []Site{{Name: "ok.com", Backend: BackendStatic, Upstream: "opx-site-1:8080",
+		Headers: []Header{{Name: "X-A", Value: "x\"\n}\nevil.com {"}}}}}); err == nil {
+		t.Error("Render accepted an injected header value")
+	}
+}

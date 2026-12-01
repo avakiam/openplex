@@ -33,6 +33,14 @@ func (o *Orchestrator) BuildEdgeConfig(ctx context.Context) (ssl.Config, error) 
 	if err != nil {
 		return ssl.Config{}, err
 	}
+	siteHeaders, err := o.db.ListSiteHeaders(ctx, nil)
+	if err != nil {
+		return ssl.Config{}, err
+	}
+	headers := map[int64][]ssl.Header{}
+	for _, h := range siteHeaders {
+		headers[h.DomainID] = append(headers[h.DomainID], ssl.Header{Name: h.Name, Value: h.Value})
+	}
 	aliases := map[int64][]string{}
 	for _, d := range domains {
 		if d.Kind == db.KindAlias && d.ParentID != nil {
@@ -112,6 +120,7 @@ func (o *Orchestrator) BuildEdgeConfig(ctx context.Context) (ssl.Config, error) 
 		s := ssl.Site{
 			ID: d.ID, Name: d.Name, Aliases: aliases[d.ID], DocumentRoot: d.DocumentRoot,
 			Backend: rt.Backend, SSL: d.SSLEnabled, ForceHTTPS: d.ForceHTTPS, Redirects: rules[d.ID], WWW: www[d.ID],
+			Headers: headers[d.ID],
 		}
 		switch rt.Backend {
 		case ssl.BackendStatic, ssl.BackendFastCGI:

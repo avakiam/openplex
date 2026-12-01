@@ -42,6 +42,34 @@ certificado se emite a través del proxy por HTTP, y con esa opción Cloudflare
 redirige la petición a HTTPS antes de que llegue al servidor (OpenPlex ya
 redirige a los visitantes a HTTPS).
 
+### Página no encontrada (404)
+
+En una web estática, una página que no existe muestra el `404.html` de la
+propia web, de la raíz de su carpeta pública, con el estado 404. Sin ese
+archivo la respuesta es un 404 vacío, como antes. Las webs PHP y las demás
+responden ellas mismas a las páginas que faltan (WordPress, Joomla y Drupal
+muestran su propia página).
+
+### Cabeceras de respuesta
+
+**Configuración → Cabeceras de respuesta** (solo administradores) añade
+cabeceras HTTP a todas las respuestas de la web y de sus alias, sea cual sea
+su entorno: por ejemplo `Content-Security-Policy`,
+`Strict-Transport-Security`, `X-Frame-Options` o `Permissions-Policy`.
+Sustituyen a una cabecera del mismo nombre que envíe la propia web.
+**Añadir las recomendadas** rellena las cabeceras de seguridad habituales
+(`Strict-Transport-Security: max-age=31536000`, `X-Frame-Options: SAMEORIGIN`
+y una `Permissions-Policy` sin cámara, micrófono ni ubicación); cámbialas o
+quítalas antes de guardar. `X-Content-Type-Options: nosniff` y
+`Referrer-Policy: strict-origin-when-cross-origin` ya se envían en todas las
+webs.
+
+Una web puede tener hasta 30 cabeceras. Los nombres llevan letras, cifras y
+`-`; los valores no pueden contener comillas, barras invertidas, llaves ni
+saltos de línea. Las cabeceras que gestiona el servidor web
+(`Content-Length`, `Content-Encoding`, `Server`…) no se pueden poner. Al
+guardar se aplican en unos segundos, sin reiniciar la web.
+
 ## Aplicaciones: WordPress, Joomla, Drupal
 
 Al crear una web, elige una **Aplicación**. También puedes instalarla después

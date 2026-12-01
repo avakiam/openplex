@@ -41,6 +41,32 @@ issued through the proxy over plain HTTP, and with that setting Cloudflare
 redirects the request to HTTPS before it reaches the server (OpenPlex already
 redirects visitors to HTTPS).
 
+### Page not found (404)
+
+On a static website, a page that doesn't exist shows the website's own
+`404.html`, from the top of its document root, with the 404 status. Without
+that file the answer is an empty 404, as before. PHP and other websites
+answer missing pages themselves (WordPress, Joomla and Drupal show their own
+page).
+
+### Response headers
+
+**Settings → Response headers** (administrators only) adds HTTP headers to
+every answer of the website and its aliases, whatever it runs: for example
+`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options` or
+`Permissions-Policy`. They replace a header of the same name that the website
+itself sends. **Add recommended** fills in the usual security headers
+(`Strict-Transport-Security: max-age=31536000`, `X-Frame-Options: SAMEORIGIN`
+and a `Permissions-Policy` without camera, microphone or location); change or
+remove any before saving. `X-Content-Type-Options: nosniff` and
+`Referrer-Policy: strict-origin-when-cross-origin` are already sent for every
+website.
+
+A website can have up to 30 headers. Names use letters, digits and `-`;
+values can't contain quotes, backslashes, braces or line breaks. Headers the
+web server manages (`Content-Length`, `Content-Encoding`, `Server`…) can't
+be set. Saving applies them within seconds, without restarting the website.
+
 ## Applications: WordPress, Joomla, Drupal
 
 When you create a website, choose an **Application**. You can also install one

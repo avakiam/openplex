@@ -287,6 +287,8 @@ Admins manage every account, resellers their own customers.
 | `GET /domains/{id}/redirects` | Redirects |
 | `POST /domains/{id}/redirects` | Add one |
 | `DELETE /domains/{id}/redirects/{rid}` | Remove one |
+| `GET /domains/{id}/headers` | Response headers the website adds (`headers`, `[{name, value}]`) and the `recommended` security headers. Administrators only |
+| `PUT /domains/{id}/headers` | Replace them: `{"headers": [{"name", "value"}]}` (at most 30; a name of letters, digits and `-`; a value without quotes, backslashes, braces or line breaks; an empty list removes them). Administrators only |
 | `GET /domains/{id}/backups` | The website's snapshots |
 | `POST /domains/{id}/backups` | Back it up now |
 | `POST /domains/{id}/backups/{snap}/restore` | Restore a snapshot |

@@ -209,6 +209,8 @@ func (s *Server) routes() http.Handler {
 				r.Get("/redirects", s.handleListRedirects)
 				r.Post("/redirects", s.handleCreateRedirect)
 				r.Delete("/redirects/{rid}", s.handleDeleteRedirect)
+				r.With(requireRole(db.RoleAdmin)).Get("/headers", s.handleGetSiteHeaders)
+				r.With(requireRole(db.RoleAdmin)).Put("/headers", s.handlePutSiteHeaders)
 				r.Get("/cron", s.handleListCron)
 				r.Post("/cron", s.handleCreateCron)
 				r.Patch("/cron/{jid}", s.handleUpdateCron)

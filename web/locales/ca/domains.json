@@ -378,5 +378,14 @@
   "{count} items": {
     "one": "{count} element",
     "other": "{count} elements"
-  }
+  },
+  "Response headers": "Capçaleres de resposta",
+  "Response headers saved": "Capçaleres de resposta desades",
+  "Sent with every answer of this website and its aliases, replacing any the website itself sends. X-Content-Type-Options and Referrer-Policy are already sent for every website.": "S'envien a totes les respostes d'aquest web i dels seus àlies, i substitueixen les que enviï el mateix web. X-Content-Type-Options i Referrer-Policy ja s'envien a tots els webs.",
+  "Add recommended": "Afegeix les recomanades",
+  "No headers of its own.": "No té capçaleres pròpies.",
+  "Header name": "Nom de la capçalera",
+  "Remove header": "Treu la capçalera",
+  "Add header": "Afegeix una capçalera",
+  "Save headers": "Desa les capçaleres"
 }

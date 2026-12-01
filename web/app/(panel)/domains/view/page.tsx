@@ -43,6 +43,7 @@ import { PHPSettingsCard } from "@/components/php-settings";
 import { SiteAppCard } from "@/components/site-app";
 import { FileManager } from "@/components/file-manager";
 import { SFTPAccounts } from "@/components/sftp-accounts";
+import { SiteHeadersCard } from "@/components/site-headers";
 import { ItemBackups } from "@/components/item-backups";
 import { LogViewer } from "@/components/log-viewer";
 import { StatusBadge, stateLabels } from "@/components/status";
@@ -761,6 +762,11 @@ function DomainView() {
         </TabsContent>
         <TabsContent value="settings">
           <SettingsTab d={d} />
+          {isAdmin(user) && d.kind !== "alias" && (
+            <div className="mt-4">
+              <SiteHeadersCard d={d} />
+            </div>
+          )}
           {d.runtime === "php" && (
             <div className="mt-4">
               <PHPSettingsCard d={d} readOnly={acc.readOnly} />

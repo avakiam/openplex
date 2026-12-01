@@ -782,6 +782,17 @@ export interface PHPOption {
   max?: number;
 }
 
+/** A response header a website adds to its answers. */
+export interface SiteHeader {
+  name: string;
+  value: string;
+}
+
+export interface SiteHeaders {
+  headers: SiteHeader[];
+  recommended: SiteHeader[];
+}
+
 export interface PHPSettings {
   settings: Record<string, string>;
   options: PHPOption[];

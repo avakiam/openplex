@@ -378,5 +378,14 @@
   "{count} items": {
     "one": "{count} elemento",
     "other": "{count} elementos"
-  }
+  },
+  "Response headers": "Cabeceras de respuesta",
+  "Response headers saved": "Cabeceras de respuesta guardadas",
+  "Sent with every answer of this website and its aliases, replacing any the website itself sends. X-Content-Type-Options and Referrer-Policy are already sent for every website.": "Se envían en todas las respuestas de esta web y de sus alias, y sustituyen a las que envíe la propia web. X-Content-Type-Options y Referrer-Policy ya se envían en todas las webs.",
+  "Add recommended": "Añadir las recomendadas",
+  "No headers of its own.": "No tiene cabeceras propias.",
+  "Header name": "Nombre de la cabecera",
+  "Remove header": "Quitar cabecera",
+  "Add header": "Añadir cabecera",
+  "Save headers": "Guardar cabeceras"
 }

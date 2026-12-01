@@ -791,3 +791,14 @@ has been verified on the Linux test server. One commit per milestone.
   locale files were never loaded) and the i18n check fails on an unloaded locale file; docs on Cloudflare's Always
   Use HTTPS and the WHMCS/Blesta Marketplace links. CI and the Release workflow green; both binaries, install.sh,
   SHA256SUMS and its signature published.
+- 2026-12-01 — Response headers per website and a custom 404 page on static websites. Static websites serve their
+  own `/404.html` (from the document root) with the 404 status when a page is missing (`handle_errors 404` in
+  `internal/docker/static/Caddyfile`; without the file the answer stays an empty 404). Administrators set response
+  headers per website in **Settings → Response headers** (`GET/PUT /domains/{id}/headers`, table `site_headers`,
+  migration 29): the edge writes them deferred in the site's block (`header { defer … }`), so they replace the
+  website's own; names checked with `ValidHeaderName` and must start with a letter or digit (no Caddy `-`
+  operations), at most 30, no headers the web server manages, values without quotes, backslashes, braces or
+  control characters. **Add recommended** fills HSTS, `X-Frame-Options: SAMEORIGIN` and a `Permissions-Policy`.
+  PHP images are unchanged: their apps answer missing pages through index.php, and a recipe change would rebuild
+  every PHP version on upgrade. Tested in a local panel (Docker): custom and empty 404, headers on 200 and 404
+  answers, refusal of an injected value (400), saving from the dashboard.

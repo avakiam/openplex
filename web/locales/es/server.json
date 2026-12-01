@@ -344,5 +344,12 @@
   "{name} already exists in that folder": "{name} ya existe en esa carpeta",
   "a folder cannot be moved into itself": "una carpeta no se puede mover dentro de sí misma",
   "paths is required": "Indica qué mover",
-  "not a directory": "no es una carpeta"
+  "not a directory": "no es una carpeta",
+  "set response headers on the parent website": "Configura las cabeceras de respuesta en el sitio web principal",
+  "a website can have at most {max} response headers": "un sitio web puede tener como máximo {max} cabeceras de respuesta",
+  "{name} is not a valid header name": "{name} no es un nombre de cabecera válido",
+  "{name} is set by the web server and can't be changed": "{name} la pone el servidor web y no se puede cambiar",
+  "the header {name} is listed twice": "la cabecera {name} está dos veces",
+  "the value of {name} must have between 1 and 4096 characters": "el valor de {name} debe tener entre 1 y 4096 caracteres",
+  "the value of {name} can't contain quotes, backslashes, braces or line breaks": "el valor de {name} no puede contener comillas, barras invertidas, llaves ni saltos de línea"
 }

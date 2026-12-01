@@ -9,6 +9,7 @@ import type {
   AlertsStatus,
   GitDeploy,
   PHPSettings,
+  SiteHeaders,
   SFTPStatus,
   CertificateStatus,
   SFTPAccount,
@@ -92,6 +93,7 @@ export const keys = {
   apps: ["apps"] as const,
   siteApp: (id: number) => ["domains", id, "app"] as const,
   phpSettings: (id: number) => ["domains", id, "php"] as const,
+  siteHeaders: (id: number) => ["domains", id, "headers"] as const,
   extensionsUI: ["extensions", "ui"] as const,
   marketplace: ["extensions", "marketplace"] as const,
 };
@@ -377,6 +379,8 @@ export const useDeleteSFTPAccount = (id: number, onSuccess?: () => void) =>
     onSuccess,
   });
 
+export const useSiteHeaders = (id: number) =>
+  useQuery({ queryKey: keys.siteHeaders(id), queryFn: () => api.get<SiteHeaders>(`/domains/${id}/headers`) });
 export const usePHPSettings = (id: number) =>
   useQuery({ queryKey: keys.phpSettings(id), queryFn: () => api.get<PHPSettings>(`/domains/${id}/php`) });
 

@@ -12,6 +12,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"openplex.dev/openplex/internal/msg"
 )
 
 // Mount points inside the edge container (kept in sync with internal/docker).
@@ -43,6 +45,67 @@ type Site struct {
 	ForceHTTPS   bool
 	Redirects    []Redirect
 	WWW          []string // hosts whose www. name redirects to Name (permanent)
+	Headers      []Header // response headers added to every answer (see ValidSiteHeaders)
+}
+
+// Header is a response header a website adds to its answers.
+type Header struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+// MaxSiteHeaders is how many response headers one website may set.
+const MaxSiteHeaders = 30
+
+// managedHeaders are left to the web servers: setting them would break the
+// answers' framing or encoding.
+var managedHeaders = map[string]bool{
+	"connection": true, "content-encoding": true, "content-length": true, "keep-alive": true,
+	"server": true, "trailer": true, "transfer-encoding": true, "upgrade": true,
+}
+
+// RecommendedHeaders are the security headers the dashboard offers to add;
+// X-Content-Type-Options and Referrer-Policy are already set for every site.
+var RecommendedHeaders = []Header{
+	{Name: "Strict-Transport-Security", Value: "max-age=31536000"},
+	{Name: "X-Frame-Options", Value: "SAMEORIGIN"},
+	{Name: "Permissions-Policy", Value: "camera=(), microphone=(), geolocation=()"},
+}
+
+// ValidSiteHeaders checks a website's response headers: plain names starting
+// with a letter or digit, each set once, and values without quotes,
+// backslashes, braces (Caddy placeholders) or control characters.
+func ValidSiteHeaders(hs []Header) error {
+	if len(hs) > MaxSiteHeaders {
+		return msg.New("a website can have at most {max} response headers", "max", MaxSiteHeaders)
+	}
+	seen := map[string]bool{}
+	for _, h := range hs {
+		if !ValidHeaderName(h.Name) || !isAlnum(h.Name[0]) {
+			return msg.New("{name} is not a valid header name", "name", h.Name)
+		}
+		key := strings.ToLower(h.Name)
+		if managedHeaders[key] {
+			return msg.New("{name} is set by the web server and can't be changed", "name", h.Name)
+		}
+		if seen[key] {
+			return msg.New("the header {name} is listed twice", "name", h.Name)
+		}
+		seen[key] = true
+		if h.Value == "" || len(h.Value) > 4096 {
+			return msg.New("the value of {name} must have between 1 and 4096 characters", "name", h.Name)
+		}
+		for _, c := range h.Value {
+			if c < 0x20 || c == 0x7f || strings.ContainsRune(`"\{}`, c) {
+				return msg.New("the value of {name} can't contain quotes, backslashes, braces or line breaks", "name", h.Name)
+			}
+		}
+	}
+	return nil
+}
+
+func isAlnum(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
 }
 
 // Redirect rule.
@@ -253,6 +316,19 @@ func renderSite(b *strings.Builder, s Site, guards map[string][]string, exempt [
 	}
 	fmt.Fprintf(b, "# site %d\n%s {\n\timport opx_common\n", s.ID, strings.Join(addrs, ", "))
 	fmt.Fprintf(b, "\tlog {\n\t\toutput file %s/%s/access.log {\n\t\t\troll_size 50MiB\n\t\t\troll_keep 5\n\t\t}\n\t\tformat json\n\t}\n", EdgeLogsRoot, s.Name)
+
+	// The website's own headers, written when the answer leaves, so they
+	// replace any the website's web server or app sets.
+	if len(s.Headers) > 0 {
+		if err := ValidSiteHeaders(s.Headers); err != nil {
+			return fmt.Errorf("headers of %s: %w", s.Name, err)
+		}
+		b.WriteString("\theader {\n\t\tdefer\n")
+		for _, h := range s.Headers {
+			fmt.Fprintf(b, "\t\t%s \"%s\"\n", h.Name, h.Value)
+		}
+		b.WriteString("\t}\n")
+	}
 
 	// Hosts restricted by an extension answer 403 to any other network
 	// (certificate challenges excepted).

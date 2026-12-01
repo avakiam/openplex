@@ -41,6 +41,34 @@ el certificat s'emet a través del proxy per HTTP, i amb aquesta opció
 Cloudflare redirigeix la petició a HTTPS abans que arribi al servidor (OpenPlex
 ja redirigeix els visitants a HTTPS).
 
+### Pàgina no trobada (404)
+
+En un web estàtic, una pàgina que no existeix mostra el `404.html` del mateix
+web, de l'arrel de la seva carpeta pública, amb l'estat 404. Sense aquest
+fitxer la resposta és un 404 buit, com abans. Els webs PHP i la resta
+responen ells mateixos a les pàgines que falten (WordPress, Joomla i Drupal
+mostren la seva pròpia pàgina).
+
+### Capçaleres de resposta
+
+**Configuració → Capçaleres de resposta** (només administradors) afegeix
+capçaleres HTTP a totes les respostes del web i dels seus àlies, sigui quin
+sigui el seu entorn: per exemple `Content-Security-Policy`,
+`Strict-Transport-Security`, `X-Frame-Options` o `Permissions-Policy`.
+Substitueixen una capçalera del mateix nom que enviï el mateix web.
+**Afegeix les recomanades** omple les capçaleres de seguretat habituals
+(`Strict-Transport-Security: max-age=31536000`, `X-Frame-Options: SAMEORIGIN`
+i una `Permissions-Policy` sense càmera, micròfon ni ubicació); canvia-les o
+treu-les abans de desar. `X-Content-Type-Options: nosniff` i
+`Referrer-Policy: strict-origin-when-cross-origin` ja s'envien a tots els
+webs.
+
+Un web pot tenir fins a 30 capçaleres. Els noms porten lletres, xifres i `-`;
+els valors no poden contenir cometes, barres invertides, claus ni salts de
+línia. Les capçaleres que gestiona el servidor web (`Content-Length`,
+`Content-Encoding`, `Server`…) no es poden posar. En desar s'apliquen en uns
+segons, sense reiniciar el web.
+
 ## Aplicacions: WordPress, Joomla, Drupal
 
 En crear un web, tria una **Aplicació**. També la pots instal·lar després en
