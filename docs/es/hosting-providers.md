@@ -54,8 +54,9 @@ límites del producto y una web para el dominio del pedido) cuando se paga
 el pedido, la suspende cuando una factura vence —sus webs quedan fuera de
 línea—, la reactiva, la da de baja con sus webs y bases de datos, cambia su
 plan y su contraseña, y añade al área de cliente un botón **Log in to
-OpenPlex**. Se descarga de la página de versiones del módulo; su README
-explica la configuración (en inglés).
+OpenPlex**. Es gratuito en el [WHMCS Marketplace](https://marketplace.whmcs.com/product/9329-openplex), que lo descarga
+de la página de versiones del módulo; su README explica la configuración (en
+inglés).
 
 ### Blesta
 
@@ -64,7 +65,8 @@ hace lo mismo en Blesta: crea la cuenta con los límites del paquete y una web
 para el dominio del servicio, la suspende, la reactiva y la cancela, cambia su
 paquete y su contraseña, y añade un botón **Entrar en OpenPlex** al área de
 cliente y a la ficha del servicio del administrador. Está en inglés y en
-español; su README explica la configuración (en inglés).
+español y es gratuito en el [Blesta Marketplace](https://marketplace.blesta.com/extension/464); su README explica
+la configuración (en inglés).
 
 ### Una plantilla con OpenPlex listo (modo imagen)
 

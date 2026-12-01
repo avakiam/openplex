@@ -54,8 +54,9 @@ límits del producte i una web per al domini de la comanda) quan es paga la
 comanda, el suspèn quan una factura venç —les seves webs queden fora de
 línia—, el reactiva, el dona de baixa amb les seves webs i bases de dades,
 canvia el seu pla i la seva contrasenya, i afegeix a l'àrea de client un botó
-**Log in to OpenPlex**. Es descarrega de la pàgina de versions del mòdul; el
-seu README n'explica la configuració (en anglès).
+**Log in to OpenPlex**. És gratuït al [WHMCS Marketplace](https://marketplace.whmcs.com/product/9329-openplex), que el
+descarrega de la pàgina de versions del mòdul; el seu README n'explica la
+configuració (en anglès).
 
 ### Blesta
 
@@ -63,8 +64,8 @@ El [mòdul d'OpenPlex per a Blesta](https://github.com/avakiam/openplex-blesta)
 fa el mateix a Blesta: crea el compte amb els límits del paquet i una web per
 al domini del servei, el suspèn, el reactiva i el cancel·la, canvia el seu
 paquet i la seva contrasenya, i afegeix un botó **Log in to OpenPlex** a l'àrea
-de client i a la fitxa del servei de l'administrador. El seu README n'explica
-la configuració (en anglès).
+de client i a la fitxa del servei de l'administrador. És gratuït al
+[Blesta Marketplace](https://marketplace.blesta.com/extension/464); el seu README n'explica la configuració (en anglès).
 
 ### Una plantilla amb OpenPlex a punt (mode imatge)
 

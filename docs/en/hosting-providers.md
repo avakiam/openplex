@@ -54,8 +54,8 @@ product's limits and a website for the order's domain) when an order is
 paid, suspends it when an invoice is overdue — its websites go offline —,
 unsuspends it, terminates it with its websites and databases, changes its
 package and password, and adds a **Log in to OpenPlex** button to the client
-area. Download it from the module's releases page; its README explains the
-setup.
+area. It is free on the [WHMCS Marketplace](https://marketplace.whmcs.com/product/9329-openplex), which downloads it from
+the module's releases page; its README explains the setup.
 
 ### Blesta
 
@@ -63,7 +63,8 @@ The [OpenPlex module for Blesta](https://github.com/avakiam/openplex-blesta)
 does the same in Blesta: it creates the account with the package's limits and
 a website for the service's domain, suspends, unsuspends and cancels it,
 changes its package and password, and adds a **Log in to OpenPlex** button to
-the client area and to the admin's service page. Its README explains the setup.
+the client area and to the admin's service page. It is free on the
+[Blesta Marketplace](https://marketplace.blesta.com/extension/464); its README explains the setup.
 
 ### A template with OpenPlex ready (image mode)
 
